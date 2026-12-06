@@ -77,3 +77,23 @@ body {
   border: none;
   cursor: pointer;
 }
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.about-section {
+  margin-top: 1.75rem;
+}
+
+.about-section ol {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.text-link {
+  color: #ffffff;
+  text-decoration: underline;
+}

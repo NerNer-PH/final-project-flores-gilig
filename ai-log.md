@@ -1,50 +1,17 @@
 # AI Log
-<!--
-This file is your record of how you worked with AI (Gemini, ChatGPT, or Claude).
-Using AI is allowed. Hiding it is not. This log shows your instructor that YOU
-reviewed, understood, and made decisions about your code.
 
-WHEN to add an entry:
-- Every time you use AI to plan, write, explain, or debug a part of your app.
-- Add the entry right after that step works, BEFORE you commit. Don't write it all at the end.
+## Entry 1: Dec 6, 2026
+- **User story:** Navigation & Responsiveness — US1: Use navigation bar & US3: Mobile responsiveness
+- **What I asked:** Asked for a build plan and the starter code for `index.html`, `styles.css`, and `about.html` with a dark theme and mobile layout.
+- **What the AI suggested:** A 4-step plan and starter HTML/CSS using semantic tags (`<header>`, `<nav>`, `<main>`), `aria-current="page"` for active link highlights, `box-sizing: border-box`, and `flex-wrap` for 375px phone screens.
+- **What I changed or rejected, and why:** Kept the `#192126` dark theme and navbar structure as given because all 5 links matched my plan and had valid `aria-label` and `aria-current` attributes.
+- **How I tested it:** Checked `index.html` in Chrome DevTools at 375px width. Navigation US1 AC1.1, AC1.2 (all 5 links visible, Home highlighted) and US3 AC3.1 (no sideways scrolling) passed.
+- **What I learned:** How `box-sizing: border-box` and `flex-wrap: wrap` prevent elements from overflowing off a narrow 375px phone screen.
 
-HOW to write an entry:
-- Copy the template below and fill it in. Newest entry at the bottom.
-- Write in your own words. Short is fine, but be specific.
-- "What I changed or rejected" is the most important part. Even small changes count:
-  renaming a class, fixing a bug the AI made, simplifying code, or saying no to a suggestion.
-- If you used the AI's code exactly as given, write why it was okay and what you checked.
-
-TEMPLATE (copy from here):
-
-## Entry [#]: [Date]
-- **User story:** [US# and short title]
-- **What I asked:** [Your prompt, or a short summary of it]
-- **What the AI suggested:** [1–2 sentences summarizing the AI's answer]
-- **What I changed or rejected, and why:** [Your decisions in your own words]
-- **How I tested it:** [Which acceptance criteria you checked, and whether each passed]
-- **What I learned:** [One new thing you now understand]
-
-EXAMPLE:
-
-## Entry 3: Nov 20, 2026
-- **User story:** US1: View today's menu
-- **What I asked:** "Show me how to display my menu array as cards on app.html."
-- **What the AI suggested:** A forEach loop that builds the cards with innerHTML.
-- **What I changed or rejected, and why:** Renamed `.item-card` to `.menu-card` to match
-  my CSS. The AI forgot the empty menu case, so I asked for a hint and added a
-  "No dishes today yet" message myself.
-- **How I tested it:** AC1.1 passed (cards show name, photo, price). AC1.3 passed
-  after my fix (empty message shows).
-- **What I learned:** forEach runs the same code once for every item in an array.
-
-Minimum of 5 meaningful AI logs.
--->
-
-## Entry 1: [Date]
-- **User story:**
-- **What I asked:**
-- **What the AI suggested:**
-- **What I changed or rejected, and why:**
-- **How I tested it:**
-- **What I learned:**
+## Entry 2: Dec 6, 2026
+- **User story:** Navigation & Responsiveness — US2: Read About page
+- **What I asked:** Asked for the HTML and CSS to add the Portrait Process and Contact Details sections to `about.html`.
+- **What the AI suggested:** Two `<section class="about-section">` blocks using an `<ol>` list for the 3-step portrait process, a `mailto:` link for contact details, and `.about-section` / `.text-link` CSS rules with `padding-left: 1.25rem`.
+- **What I changed or rejected, and why:** Kept the `<ol>` structure and `padding-left: 1.25rem` rule so the numbered steps stay inside the container on mobile screens, and checked that the email link had clear contrast on `#192126`.
+- **How I tested it:** Opened `about.html` in Chrome DevTools at 375px width. Navigation US2 AC2.1 (artist background, portrait process, and contact details visible) and US3 AC3.1 (no horizontal scroll) both passed.
+- **What I learned:** Adding `padding-left` to `<ol>` lists prevents list numbers from getting cut off on narrow phone screens.
