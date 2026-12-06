@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery | Charcoalia</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="brand">Charcoalia</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="gallery.html" class="active" aria-current="page"
+              >Gallery</a
+            >
+          </li>
+          <li><a href="commission.html">Commission</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">
+      <h1>Artwork Gallery</h1>
+      <div
+        class="filter-bar"
+        role="group"
+        aria-label="Filter drawings by medium"
+      >
+        <button type="button" class="filter-btn active" data-filter="All">
+          All
+        </button>
+        <button type="button" class="filter-btn" data-filter="Charcoal">
+          Charcoal
+        </button>
+        <button type="button" class="filter-btn" data-filter="Graphite">
+          Graphite
+        </button>
+      </div>
+      <p id="gallery-empty" hidden>No drawings found.</p>
+      <section id="gallery-grid" class="grid-layout"></section>
+      <dialog id="artwork-modal" class="modal card">
+        <div class="modal-header">
+          <h2 id="modal-title"></h2>
+          <button
+            type="button"
+            id="close-modal"
+            class="link-btn"
+            aria-label="Close modal"
+          >
+            Close
+          </button>
+        </div>
+        <img id="modal-img" src="" alt="" class="modal-img" />
+        <p><strong>Medium:</strong> <span id="modal-medium"></span></p>
+        <p><strong>Size:</strong> <span id="modal-size"></span></p>
+        <p><strong>Price:</strong> <span id="modal-price"></span></p>
+        <p id="modal-desc"></p>
+        <p id="modal-msg" class="success-msg" role="status"></p>
+        <button type="button" id="buy-btn" class="btn btn-full">
+          Buy Drawing
+        </button>
+      </dialog>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
