@@ -31,3 +31,11 @@
 - **What I changed or rejected, and why:** Replaced the two-column form layout with a single tabbed Login/Signup card so the page is cleaner on mobile, while omitting "Forgot password?" since there is no email backend.
 - **How I tested it:** Tested all Customer Accounts acceptance criteria in the browser (AC1.1–AC1.3, AC2.1–AC2.2, AC3.1–AC3.2) and checked mobile responsiveness at 375px width — all passed.
 - **What I learned:** Keeping the same form and input IDs when refactoring HTML lets existing JavaScript validation and `localStorage` logic continue working without rewriting everything.
+
+## Entry 5: Dec 6, 2026
+- **User story:** Filterable Artwork Gallery — US1: Filter drawings by medium, US2: View artwork details, US3: Purchase a premade drawing
+- **What I asked:** Asked for the HTML structure for `gallery.html`, gallery/modal styles in `styles.css`, and JavaScript logic in `script.js` to filter artworks, display a detail modal, and record orders.
+- **What the AI suggested:** Built `gallery.html` with `All`, `Charcoal`, and `Graphite` filter buttons, a `#gallery-empty` fallback message, a responsive `.grid-layout`, and an HTML5 `<dialog id="artwork-modal">` wired up via event delegation and `localStorage`.
+- **What I changed or rejected, and why:** Used native `<dialog>` with `showModal()` instead of building a custom overlay div so keyboard `Esc` closing and backdrop dimming work out of the box.
+- **How I tested it:** Tested filtering by `All`, `Charcoal`, and `Graphite` (US1), opening/closing the detail modal on cards (US2), placing an order inside the modal and checking `localStorage` (US3), and verified single-column card stacking at 375px width — all passed.
+- **What I learned:** Using event delegation (`e.target.closest("button[data-id]")`) on the parent `#gallery-grid` handles clicks cleanly even after the cards are re-rendered by a filter button.
