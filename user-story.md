@@ -1,40 +1,21 @@
 # User Stories
-<!--
-A user story describes ONE thing a user wants to do, from their point of view.
-Write 3–5 stories using this format:
 
-As a [type of user], I want to [do something] so that [I get this benefit].
+### Customer Accounts
+- **US1:** As a new customer, I want to create an account so that I can save my profile details.
+- **US2:** As a returning customer, I want to log in so that I can access my profile.
+- **US3:** As a logged-in customer, I want to log out so that I can end my session.
 
-Tips:
-- Give each story an ID (US1, US2...). You'll use these IDs in acceptance-criteria.md.
-- One action per story. If you see "and" in the middle, split it into two stories.
-- The "so that" part is the reason. If you can't think of one, you may not need that feature.
-- Put your most important story first. That's the one you'll build first.
+### Filterable Artwork Gallery
+- **US1:** As a customer, I want to view premade drawings with prices so that I can see what is for sale.
+- **US2:** As a customer, I want to filter drawings by "All," "Charcoal," or "Graphite" so that I can find my preferred medium.
+- **US3:** As a customer, I want to open a drawing's details and buy it so that I can review its info before purchasing.
 
-Example:
-US1: As a customer, I want to see today's menu with prices so that I can decide what to order.
+### Custom Portrait Commission Form
+- **US1:** As a customer, I want to select a medium and paper size to see an automatic price estimate so that I know the cost upfront.
+- **US2:** As a customer, I want to upload a reference photo and see a preview so that I can confirm the file is correct.
+- **US3:** As a customer, I want to submit my details and instructions through a validated form so that my request is complete.
 
-US - User Story
--->
-
-### Feature: 
-US1:
-
-US2:
-
-US3:
-
-### Feature: 
-US1:
-
-US2:
-
-US3:
-
-### Feature:
-US1:
-
-US2:
-
-US3:
-
+### Navigation & Responsiveness
+- **US1:** As a visitor, I want a clear navbar on every page so that I can easily switch sections.
+- **US2:** As a customer, I want to read the artist's background and process so that I understand how commissions work.
+- **US3:** As a mobile user, I want pages to fit a phone screen cleanly so that there is no sideways scrolling.

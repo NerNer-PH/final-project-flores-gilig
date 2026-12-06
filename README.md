@@ -1,31 +1,29 @@
-# [App Name]
-<!-- About your app: what does your app do? Example: "Today's carinderia menu and orders, without paper." -->
+# Charcoalia
+"Charcoalia" is a simple, responsive web app for charcoal and graphite artists to showcase drawings, manage customer accounts, and accept custom portrait commissions without complicated e-commerce tools.
 
 ## Problem
-<!-- 1–2 sentences in bulleted form. Keep it direct. What everyday problem does your app solve? Who has this problem, and where?
-Example: Carinderia owners in Manolo Fortich write orders on paper and lose track during lunch rush. -->
+- Customers struggle to browse an artist's available charcoal and graphite drawings through scattered social media posts and direct messages.
+- Custom portrait requests submitted via chat are disorganized and lack clear pricing or commission details.
 
 ## Target Users
-<!-- List 1–2 types of people who will use your app. Be specific.
-Example: Carinderia owners; customers ordering for pickup -->
+- **Customers:** Art buyers and portrait clients who want to create an account, browse premade drawings, or submit a custom commission request.
 
 ## Solution
-<!-- Add your solution -->
+A clean, browser-based responsive web app featuring a filterable artwork gallery, customer account sign-up and login, and a dedicated portrait commission form with live price estimates and reference photo previews.
 
 ## Main Feature
-<!-- The ONE thing your app must do. If you removed everything else, what's left?
-Example: Customers view today's menu; the owner adds and tracks orders. -->
+Customers create an account, browse and filter premade charcoal and graphite drawings, and submit custom portrait commission requests through an online form.
 
 ## Pages
-<!-- List 3–5 pages and one line on what each page shows. Homepage and App page are required. -->
-- Homepage:
-- App page:
-- Cart or Subscription page:
-- 
+- **Homepage (`index.html`):** Introduces the artist's charcoal and graphite services and links to the gallery, commission form, about page, and account page.
+- **App page (`gallery.html`):** Displays premade drawings with "All," "Charcoal," and "Graphite" filters, a detail modal, and one-click purchasing.
+- **Commission page (`commission.html`):** Provides a custom portrait form with automatic price estimation, reference photo preview, and field validation.
+- **About page (`about.html`):** Shares the artist's background, portrait commission process, and contact details.
+- **Account page (`account.html`):** Lets customers register a new account, log in to view their profile, and log out.
 
 ## Team
-<!-- Name – role. Example: Juan Dela Cruz – Developer -->
-- 
+- Reigner John Flores – Developer
+- Vynn Ruffus Gilig – Developer
 
 ## Live Link
-<!-- Add your GitHub Pages link once deployed. -->
+To be added once deployed to GitHub Pages.
