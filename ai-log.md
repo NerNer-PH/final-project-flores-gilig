@@ -39,3 +39,8 @@
 - **What I changed or rejected, and why:** Used native `<dialog>` with `showModal()` instead of building a custom overlay div so keyboard `Esc` closing and backdrop dimming work out of the box.
 - **How I tested it:** Tested filtering by `All`, `Charcoal`, and `Graphite` (US1), opening/closing the detail modal on cards (US2), placing an order inside the modal and checking `localStorage` (US3), and verified single-column card stacking at 375px width — all passed.
 - **What I learned:** Using event delegation (`e.target.closest("button[data-id]")`) on the parent `#gallery-grid` handles clicks cleanly even after the cards are re-rendered by a filter button.
+
+## Entry 6 — Commission Form, Peso Pricing & Auth Flow Refinement
+- **What we built:** Built `commission.html` with live Philippine Peso (`₱`) price calculation (`8x10`, `11x14`, `16x20`, and `5–36 in` custom dimensions), medium add-ons (`Graphite`, `Charcoal`, `Mixed`), logged-in user auto-fill, reference photo type validation/preview (`.jpg`, `.png`, `.webp`), and `localStorage` submission (`charcoalia_commissions`).
+- **Updates & fixes:** Updated premade gallery prices in `script.js` from `$` to `₱` for currency consistency, restored `account.html` with matching `.auth-tab` classes after an accidental overwrite, and updated the authentication flow so sign-up switches to the Log In tab and successful login redirects to `index.html`.
+- **Verification:** Tested all 10 Acceptance Criteria across desktop and `375px` mobile screens—all checks passed.

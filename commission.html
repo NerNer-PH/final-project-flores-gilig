@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commission | Charcoalia</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="brand">Charcoalia</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li>
+            <a href="commission.html" class="active" aria-current="page"
+              >Commission</a
+            >
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">
+      <h1>Custom Portrait Commission</h1>
+      <form id="commission-form" class="card" novalidate>
+        <label for="comm-name">Full Name</label>
+        <input type="text" id="comm-name" required />
+
+        <label for="comm-email">Email</label>
+        <input type="email" id="comm-email" required />
+
+        <label for="comm-medium">Medium</label>
+        <select id="comm-medium">
+          <option value="Graphite">Graphite</option>
+          <option value="Charcoal">Charcoal (+₱500)</option>
+          <option value="Mixed">Mixed: Charcoal & Graphite (+₱700)</option>
+        </select>
+
+        <label for="comm-size">Paper Size</label>
+        <select id="comm-size">
+          <option value="8x10">8×10 in</option>
+          <option value="11x14">11×14 in</option>
+          <option value="16x20">16×20 in</option>
+          <option value="custom">Custom Size (inches)</option>
+        </select>
+
+        <div id="custom-size-fields" hidden>
+          <label for="comm-width">Width (5–36 in)</label>
+          <input type="number" id="comm-width" min="5" max="36" value="10" />
+          <label for="comm-height">Height (5–36 in)</label>
+          <input type="number" id="comm-height" min="5" max="36" value="12" />
+          <p id="size-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <label for="comm-photo">Reference Photo (.jpg, .png, .webp)</label>
+        <input
+          type="file"
+          id="comm-photo"
+          accept=".jpg,.jpeg,.png,.webp"
+          required
+        />
+        <p id="photo-error" class="error-msg" role="alert"></p>
+        <img
+          id="photo-preview"
+          alt="Uploaded reference preview"
+          class="art-thumb"
+          hidden
+        />
+
+        <label for="comm-notes">Portrait Notes (optional)</label>
+        <textarea id="comm-notes" rows="3"></textarea>
+
+        <p>
+          <strong>Estimated Price:</strong>
+          <span id="price-estimate">₱2,000</span>
+        </p>
+        <p id="comm-msg" class="success-msg" role="status"></p>
+        <button type="submit" class="btn btn-full">Request Commission</button>
+      </form>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
