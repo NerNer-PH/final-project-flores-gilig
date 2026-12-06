@@ -97,3 +97,87 @@ body {
   color: #ffffff;
   text-decoration: underline;
 }
+
+.card {
+  background-color: #222c33;
+  border: 1px solid #333e46;
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.35rem;
+  background-color: #192126;
+  color: #ffffff;
+  border: 1px solid #475569;
+  border-radius: 4px;
+}
+
+.input-error {
+  border-color: #f87171;
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.auth-box {
+  max-width: 400px;
+  margin: 1.5rem auto;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tab {
+  padding: 0.65rem;
+  background-color: transparent;
+  color: #cbd5e1;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: #ffffff;
+  color: #192126;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.auth-box h2, .auth-switch {
+  text-align: center;
+}
+
+.auth-switch {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}

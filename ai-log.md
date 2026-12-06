@@ -15,3 +15,19 @@
 - **What I changed or rejected, and why:** Kept the `<ol>` structure and `padding-left: 1.25rem` rule so the numbered steps stay inside the container on mobile screens, and checked that the email link had clear contrast on `#192126`.
 - **How I tested it:** Opened `about.html` in Chrome DevTools at 375px width. Navigation US2 AC2.1 (artist background, portrait process, and contact details visible) and US3 AC3.1 (no horizontal scroll) both passed.
 - **What I learned:** Adding `padding-left` to `<ol>` lists prevents list numbers from getting cut off on narrow phone screens.
+
+## Entry 3: Dec 6, 2026
+- **User story:** Customer Accounts — US3: Log out / Session view (initial account layout & view toggle)
+- **What I asked:** Asked for the HTML skeleton for `account.html`, form styles in `styles.css`, and the initial `script.js` logic to show or hide the customer profile view.
+- **What the AI suggested:** Built `account.html` with a hidden `#profile-section` and `#auth-forms` grid layout, added `.card` and `.input-error` CSS rules, and wrote `updateAccountView()` in `script.js` inside an `if (signupForm)` page guard using `localStorage`.
+- **What I changed or rejected, and why:** Kept the `if (signupForm)` guard and `novalidate` form attributes so `script.js` runs safely across all pages and lets us handle custom field validation in JavaScript.
+- **How I tested it:** Opened `account.html` in the browser and verified Customer Accounts US3 AC3.2 (when not logged in, no profile details or "Log Out" button show) and Navigation US3 AC3.2 (forms stack into one column at 375px).
+- **What I learned:** Wrapping page-specific code inside `if (element)` prevents `null` reference errors when sharing one `script.js` file across multiple HTML pages.
+
+## Entry 4: Dec 6, 2026
+- **User story:** Customer Accounts — US1: Create a customer account, US2: Log in to an existing account, US3: Log out
+- **What I asked:** Asked for Sign Up, Log In, and Log Out handlers in `script.js`, and later asked to restructure `account.html` into a single centered Login/Signup tabbed card while keeping our `#192126` dark theme.
+- **What the AI suggested:** Added `localStorage` registration, duplicate-email checks, blank-field validation, login authentication, logout session removal, and `showAuthTab()` tab switching inside a centered `.auth-box` card.
+- **What I changed or rejected, and why:** Replaced the two-column form layout with a single tabbed Login/Signup card so the page is cleaner on mobile, while omitting "Forgot password?" since there is no email backend.
+- **How I tested it:** Tested all Customer Accounts acceptance criteria in the browser (AC1.1–AC1.3, AC2.1–AC2.2, AC3.1–AC3.2) and checked mobile responsiveness at 375px width — all passed.
+- **What I learned:** Keeping the same form and input IDs when refactoring HTML lets existing JavaScript validation and `localStorage` logic continue working without rewriting everything.
