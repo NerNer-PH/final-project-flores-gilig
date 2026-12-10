@@ -25,20 +25,15 @@
     </header>
     <main class="container">
       <section id="auth-forms" class="auth-box card">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" id="tab-login" class="auth-tab active">
-            Log In
-          </button>
-          <button type="button" id="tab-signup" class="auth-tab">
-            Sign Up
-          </button>
-        </div>
         <form id="login-form" novalidate>
           <h2>Welcome Back</h2>
           <label for="login-email">Email</label>
           <input type="email" id="login-email" required />
           <label for="login-password">Password</label>
           <input type="password" id="login-password" required />
+          <label class="checkbox-row">
+            <input type="checkbox" id="login-show-pw" /> Show password
+          </label>
           <p id="login-error" class="error-msg" role="alert"></p>
           <button type="submit" class="btn btn-full">Log In</button>
           <p class="auth-switch">
@@ -50,12 +45,17 @@
         </form>
         <form id="signup-form" hidden novalidate>
           <h2>Create Account</h2>
-          <label for="signup-name">Full Name</label>
+          <label for="signup-name">Username</label>
           <input type="text" id="signup-name" required />
           <label for="signup-email">Email</label>
           <input type="email" id="signup-email" required />
           <label for="signup-password">Password</label>
           <input type="password" id="signup-password" required />
+          <label for="signup-confirm">Confirm Password</label>
+          <input type="password" id="signup-confirm" required />
+          <label class="checkbox-row">
+            <input type="checkbox" id="signup-show-pw" /> Show password
+          </label>
           <p id="signup-error" class="error-msg" role="alert"></p>
           <button type="submit" class="btn btn-full">Sign Up</button>
           <p class="auth-switch">
@@ -68,14 +68,14 @@
       </section>
       <section id="profile-section" class="auth-box card" hidden>
         <h2>My Account</h2>
-        <p><strong>Name:</strong> <span id="profile-name"></span></p>
+        <p><strong>Username:</strong> <span id="profile-name"></span></p>
         <p><strong>Email:</strong> <span id="profile-email"></span></p>
         <button type="button" id="logout-btn" class="btn btn-full">
           Log Out
         </button>
       </section>
 
-      <section id="customer-activity" class="about-section" hidden>
+      <section id="customer-activity" class="card about-section" hidden>
         <h2>My Orders &amp; Commissions</h2>
         <h3>Purchased Drawings</h3>
         <div id="customer-orders-list" class="grid-layout"></div>
@@ -85,14 +85,24 @@
 
       <section id="artist-dashboard" class="about-section" hidden>
         <h2>Artist Studio Dashboard</h2>
+        <div class="card about-section">
+          <h3>Studio Commission Availability</h3>
+          <label for="studio-status-select">Current Booking Status</label>
+          <select id="studio-status-select">
+            <option value="open">Open — Accepting Commissions</option>
+            <option value="full">Full — Booking Next Month</option>
+          </select>
+        </div>
         <form id="add-drawing-form" class="card" novalidate>
-          <h3>Add Premade Drawing</h3>
+          <h3 id="drawing-form-title">Add Premade Drawing</h3>
+          <input type="hidden" id="edit-drawing-id" />
           <label for="art-title">Title</label>
           <input type="text" id="art-title" required />
           <label for="art-medium">Medium</label>
           <select id="art-medium">
             <option value="Charcoal">Charcoal</option>
             <option value="Graphite">Graphite</option>
+            <option value="Mixed">Mixed</option>
           </select>
           <label for="art-size">Size (e.g., 11x14 in)</label>
           <input type="text" id="art-size" required />
@@ -108,7 +118,9 @@
           <label for="art-desc">Description</label>
           <input type="text" id="art-desc" required />
           <p id="art-error" class="error-msg" role="alert"></p>
-          <button type="submit" class="btn btn-full">Add to Gallery</button>
+          <button type="submit" id="save-drawing-btn" class="btn btn-full">
+            Add to Gallery
+          </button>
         </form>
         <div id="artist-drawings-list" class="grid-layout about-section"></div>
         <h3 class="about-section">Commission Requests</h3>

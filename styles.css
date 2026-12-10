@@ -5,7 +5,7 @@
 }
 
 body {
-  background-color: #192126;
+  background-color: #212222;
   color: #f4f4f4;
   font-family: system-ui, sans-serif;
   line-height: 1.6;
@@ -63,7 +63,7 @@ body {
 }
 
 .nav-links a.active {
-  color: #192126;
+  color: #212222;
   background-color: #ffffff;
   border-radius: 4px;
   font-weight: 600;
@@ -100,7 +100,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #cbd5e1;
-  background-color: #222c33;
+  background-color: #2b2c2c;
   border: 1px solid #333e46;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
@@ -126,7 +126,7 @@ body {
   margin-top: 1.25rem;
   padding: 0.7rem 1.4rem;
   background-color: #ffffff;
-  color: #192126;
+  color: #212222;
   text-decoration: none;
   font-weight: 600;
   border-radius: 4px;
@@ -154,7 +154,7 @@ body {
 }
 
 .btn-secondary:hover {
-  background-color: #222c33;
+  background-color: #2b2c2c;
   border-color: #ffffff;
 }
 
@@ -201,13 +201,15 @@ body {
   }
 }
 
-.about-section {
-  margin-top: 1.75rem;
-}
-
 .about-section ol {
   padding-left: 1.25rem;
-  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.about-section a:not(.btn) {
+  color: #f8fafc;
+  text-decoration: underline;
 }
 
 .text-link {
@@ -216,7 +218,7 @@ body {
 }
 
 .card {
-  background-color: #222c33;
+  background-color: #2b2c2c;
   border: 1px solid #333e46;
   border-radius: 6px;
   padding: 1.25rem;
@@ -226,6 +228,10 @@ body {
     border-color 0.2s ease;
 }
 
+.card.about-section,
+.about-section {
+  margin-top: 1.75rem;
+}
 .card:hover {
   transform: translateY(-4px);
   border-color: #64748b;
@@ -252,7 +258,7 @@ body {
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #192126;
+  color: #212222;
   background-color: #ffffff;
   padding: 0.15rem 0.55rem;
   border-radius: 4px;
@@ -271,7 +277,7 @@ textarea {
   width: 100%;
   padding: 0.6rem;
   margin-top: 0.35rem;
-  background-color: #192126;
+  background-color: #212222;
   color: #ffffff;
   border: 1px solid #475569;
   border-radius: 4px;
@@ -312,7 +318,7 @@ textarea {
 
 .auth-tab.active {
   background-color: #ffffff;
-  color: #192126;
+  color: #212222;
 }
 
 .btn-full {
@@ -347,7 +353,7 @@ textarea {
 
 .filter-btn {
   padding: 0.45rem 1rem;
-  background-color: #222c33;
+  background-color: #2b2c2c;
   color: #cbd5e1;
   border: 1px solid #475569;
   border-radius: 4px;
@@ -357,7 +363,7 @@ textarea {
 
 .filter-btn.active {
   background-color: #ffffff;
-  color: #192126;
+  color: #212222;
 }
 
 .art-thumb {
@@ -365,7 +371,7 @@ textarea {
   height: 260px;
   object-fit: contain;
   border-radius: 4px;
-  background-color: #192126;
+  background-color: #212222;
   margin-bottom: 0.75rem;
 }
 
@@ -392,7 +398,7 @@ textarea {
   max-height: 360px;
   object-fit: contain;
   border-radius: 4px;
-  background-color: #192126;
+  background-color: #212222;
   margin-bottom: 0.75rem;
 }
 
@@ -419,5 +425,52 @@ textarea {
 
 #customer-activity .card,
 #artist-dashboard .card {
-  background: #192126;
+  background: #212222;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: #3a3c3c;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sold-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: #8b2635;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.gallery-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.gallery-controls input,
+.gallery-controls select {
+  flex: 1 1 220px;
 }

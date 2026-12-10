@@ -39,8 +39,26 @@
         <button type="button" class="filter-btn" data-filter="Graphite">
           Graphite
         </button>
+        <button type="button" class="filter-btn" data-filter="Mixed">
+          Mixed
+        </button>
+      </div>
+
+      <div class="gallery-controls">
+        <input
+          type="search"
+          id="gallery-search"
+          placeholder="Search drawings by title..."
+          aria-label="Search drawings by title"
+        />
+        <select id="gallery-sort" aria-label="Sort drawings by price">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
       </div>
       <p id="gallery-empty" hidden>No drawings found.</p>
+      <p id="gallery-notice" class="success-msg" role="status"></p>
       <section id="gallery-grid" class="grid-layout"></section>
       <dialog id="artwork-modal" class="modal card">
         <div class="modal-header">
@@ -66,7 +84,9 @@
       </dialog>
     </main>
     <footer class="site-footer">
-      <p>&copy; 2026 Charcoalia Studio. Hand-drawn charcoal &amp; graphite art.</p>
+      <p>
+        &copy; 2026 Charcoalia Studio. Hand-drawn charcoal &amp; graphite art.
+      </p>
     </footer>
     <script src="script.js"></script>
   </body>

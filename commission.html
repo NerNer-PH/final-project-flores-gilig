@@ -25,8 +25,11 @@
     </header>
     <main class="container">
       <h1>Custom Portrait Commission</h1>
+      <p id="studio-status-banner" class="status-badge">
+        Commission Slots: Open
+      </p>
       <form id="commission-form" class="card" novalidate>
-        <label for="comm-name">Full Name</label>
+        <label for="comm-name">Username</label>
         <input type="text" id="comm-name" required />
 
         <label for="comm-email">Email</label>
@@ -38,6 +41,17 @@
           <option value="Charcoal">Charcoal (+₱500)</option>
           <option value="Mixed">Mixed: Charcoal & Graphite (+₱700)</option>
         </select>
+        <label for="comm-subjects">Number of Subjects</label>
+        <select id="comm-subjects">
+          <option value="1">1 Person</option>
+          <option value="2">2 People (+₱800)</option>
+          <option value="3">3+ People (+₱1,500)</option>
+        </select>
+
+        <label class="checkbox-row" for="comm-frame">
+          <input type="checkbox" id="comm-frame" />
+          Include Glass Frame &amp; Mat Board (+₱600)
+        </label>
 
         <label for="comm-size">Paper Size</label>
         <select id="comm-size">
