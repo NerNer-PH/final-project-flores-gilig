@@ -16,7 +16,9 @@
           <li><a href="commission.html">Commission</a></li>
           <li><a href="about.html">About</a></li>
           <li>
-            <a href="account.html" class="active" aria-current="page">Account</a>
+            <a href="account.html" class="active" aria-current="page"
+              >Account</a
+            >
           </li>
         </ul>
       </nav>
@@ -24,8 +26,12 @@
     <main class="container">
       <section id="auth-forms" class="auth-box card">
         <div class="auth-tabs" role="tablist">
-          <button type="button" id="tab-login" class="auth-tab active">Log In</button>
-          <button type="button" id="tab-signup" class="auth-tab">Sign Up</button>
+          <button type="button" id="tab-login" class="auth-tab active">
+            Log In
+          </button>
+          <button type="button" id="tab-signup" class="auth-tab">
+            Sign Up
+          </button>
         </div>
         <form id="login-form" novalidate>
           <h2>Welcome Back</h2>
@@ -36,7 +42,10 @@
           <p id="login-error" class="error-msg" role="alert"></p>
           <button type="submit" class="btn btn-full">Log In</button>
           <p class="auth-switch">
-            No account? <button type="button" id="link-to-signup" class="link-btn">Sign up</button>
+            No account?
+            <button type="button" id="link-to-signup" class="link-btn">
+              Sign up
+            </button>
           </p>
         </form>
         <form id="signup-form" hidden novalidate>
@@ -50,7 +59,10 @@
           <p id="signup-error" class="error-msg" role="alert"></p>
           <button type="submit" class="btn btn-full">Sign Up</button>
           <p class="auth-switch">
-            Already registered? <button type="button" id="link-to-login" class="link-btn">Log in</button>
+            Already registered?
+            <button type="button" id="link-to-login" class="link-btn">
+              Log in
+            </button>
           </p>
         </form>
       </section>
@@ -58,9 +70,16 @@
         <h2>My Account</h2>
         <p><strong>Name:</strong> <span id="profile-name"></span></p>
         <p><strong>Email:</strong> <span id="profile-email"></span></p>
-        <button type="button" id="logout-btn" class="btn btn-full">Log Out</button>
+        <button type="button" id="logout-btn" class="btn btn-full">
+          Log Out
+        </button>
       </section>
     </main>
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Charcoalia Studio. Hand-drawn charcoal &amp; graphite art.
+      </p>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>
