@@ -1,3 +1,67 @@
+const DEFAULT_DRAWINGS = [
+  {
+    id: 1,
+    title: "BINI Group Portrait",
+    medium: "Charcoal",
+    size: "16x20 in",
+    price: "₱5,500",
+    desc: "Detailed multi-subject charcoal portrait on archival cotton paper.",
+    img: "images/bini.jpg",
+  },
+  {
+    id: 2,
+    title: "Gambit Study",
+    medium: "Charcoal",
+    size: "11x14 in",
+    price: "₱3,800",
+    desc: "High-contrast dramatic charcoal character portrait.",
+    img: "images/gambit.jpg",
+  },
+  {
+    id: 3,
+    title: "La La Land Duo",
+    medium: "Graphite",
+    size: "11x14 in",
+    price: "₱3,500",
+    desc: "Dual cinema portrait rendered in layered 2H–8B graphite.",
+    img: "images/lalaland.jpg",
+  },
+  {
+    id: 4,
+    title: "Soft Shadows",
+    medium: "Charcoal",
+    size: "8x10 in",
+    price: "₱2,500",
+    desc: "Expressive vine and compressed charcoal portrait study.",
+    img: "images/portrait1.jpg",
+  },
+  {
+    id: 5,
+    title: "Serene Gaze",
+    medium: "Graphite",
+    size: "8x10 in",
+    price: "₱2,400",
+    desc: "Delicate realistic graphite portrait with fine hair and skin texture.",
+    img: "images/portrait2.jpg",
+  },
+  {
+    id: 6,
+    title: "Peeking Stitch",
+    medium: "Graphite",
+    size: "8x10 in",
+    price: "₱2,200",
+    desc: "Playful character illustration shaded with smooth graphite blending.",
+    img: "images/stitch.jpg",
+  },
+];
+
+function getDrawings() {
+  const saved = JSON.parse(localStorage.getItem("charcoalia_drawings"));
+  if (saved) return saved;
+  localStorage.setItem("charcoalia_drawings", JSON.stringify(DEFAULT_DRAWINGS));
+  return DEFAULT_DRAWINGS;
+}
+
 const signupForm = document.getElementById("signup-form");
 
 if (signupForm) {
@@ -17,18 +81,129 @@ if (signupForm) {
     document.getElementById("signup-error").textContent = "";
   }
 
+  const artistDashboard = document.getElementById("artist-dashboard");
+  const customerActivity = document.getElementById("customer-activity");
+
   function updateAccountView() {
     const currentUser = JSON.parse(
       localStorage.getItem("charcoalia_current_user"),
     );
     profileSection.hidden = !currentUser;
     authForms.hidden = Boolean(currentUser);
+    const isArtist =
+      currentUser && currentUser.email === "hello@charcoalia.art";
+    artistDashboard.hidden = !isArtist;
+    customerActivity.hidden = !currentUser || isArtist;
     if (currentUser) {
       document.getElementById("profile-name").textContent = currentUser.name;
       document.getElementById("profile-email").textContent = currentUser.email;
+      isArtist ? renderArtistDashboard() : renderCustomerActivity(currentUser.email);
     }
+    function renderCustomerActivity(email) {
+    const orders = (
+      JSON.parse(localStorage.getItem("charcoalia_orders")) || []
+    ).filter((o) => o.customer === email);
+    document.getElementById("customer-orders-list").innerHTML = orders.length
+      ? orders
+          .map(
+            (o) => `<article class="card"><h3>${o.title}</h3>
+              <p>${o.price} • Purchased on ${o.date}</p></article>`,
+          )
+          .join("")
+      : "<p>No purchased drawings yet.</p>";
+
+    const comms = (
+      JSON.parse(localStorage.getItem("charcoalia_commissions")) || []
+    ).filter((c) => c.email.toLowerCase() === email);
+    document.getElementById("customer-commissions-list").innerHTML = comms.length
+      ? comms
+          .map(
+            (c) => `<article class="card"><h3>${c.medium} (${c.size})</h3>
+              <p>Estimate: ${c.estimate} • Status: <strong>${c.status || "Pending"}</strong></p>
+              <p>Submitted: ${c.date}</p></article>`,
+          )
+          .join("")
+      : "<p>No commission requests yet.</p>";
   }
+  }
+
   updateAccountView();
+
+  function renderArtistDashboard() {
+    const drawings = getDrawings();
+    document.getElementById("artist-drawings-list").innerHTML = drawings
+      .map(
+        (d) => `<article class="card"><h3>${d.title}</h3>
+          <p>${d.medium} • ${d.size} • ${d.price}</p>
+          <button type="button" class="btn btn-secondary btn-full" data-del="${d.id}">Delete</button>
+        </article>`,
+      )
+      .join("");
+
+    const comms =
+      JSON.parse(localStorage.getItem("charcoalia_commissions")) || [];
+    document.getElementById("artist-commissions-list").innerHTML = comms.length
+      ? comms
+          .map(
+            (c, i) => `<article class="card">
+              <h3>${c.name} — ${c.medium} (${c.size})</h3>
+              <p>Estimate: ${c.estimate} • Status: <strong>${c.status || "Pending"}</strong></p>
+              <p>${c.notes || "No notes"}</p>
+              <div class="hero-actions">
+                <button type="button" class="btn" data-comm="${i}" data-status="Accepted">Accept</button>
+                <button type="button" class="btn btn-secondary" data-comm="${i}" data-status="Declined">Decline</button>
+              </div>
+            </article>`,
+          )
+          .join("")
+      : "<p>No commission requests yet.</p>";
+  }
+
+  document
+    .getElementById("add-drawing-form")
+    .addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ids = ["art-title", "art-size", "art-price", "art-img", "art-desc"];
+      const fields = ids.map((id) => document.getElementById(id));
+      fields.forEach((f) => f.classList.toggle("input-error", !f.value.trim()));
+      if (fields.some((f) => !f.value.trim())) return;
+
+      const drawings = getDrawings();
+      drawings.push({
+        id: Date.now(),
+        title: fields[0].value.trim(),
+        medium: document.getElementById("art-medium").value,
+        size: fields[1].value.trim(),
+        price: fields[2].value.trim(),
+        img: fields[3].value.trim(),
+        desc: fields[4].value.trim(),
+      });
+      localStorage.setItem("charcoalia_drawings", JSON.stringify(drawings));
+      e.target.reset();
+      renderArtistDashboard();
+    });
+
+  document
+    .getElementById("artist-drawings-list")
+    .addEventListener("click", (e) => {
+      const id = Number(e.target.dataset.del);
+      if (!id) return;
+      const updated = getDrawings().filter((d) => d.id !== id);
+      localStorage.setItem("charcoalia_drawings", JSON.stringify(updated));
+      renderArtistDashboard();
+    });
+
+  document
+    .getElementById("artist-commissions-list")
+    .addEventListener("click", (e) => {
+      const idx = e.target.dataset.comm;
+      if (idx === undefined) return;
+      const comms =
+        JSON.parse(localStorage.getItem("charcoalia_commissions")) || [];
+      comms[idx].status = e.target.dataset.status;
+      localStorage.setItem("charcoalia_commissions", JSON.stringify(comms));
+      renderArtistDashboard();
+    });
 
   signupForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -46,16 +221,16 @@ if (signupForm) {
       errorEl.textContent = "Email already registered.";
       return;
     }
-    users.push({
+    const newUser = {
       name: fields[0].value.trim(),
       email,
       password: fields[2].value,
-    });
+    };
+    users.push(newUser);
     localStorage.setItem("charcoalia_users", JSON.stringify(users));
+    localStorage.setItem("charcoalia_current_user", JSON.stringify(newUser));
     signupForm.reset();
-    showAuthTab("login");
-    document.getElementById("login-error").textContent =
-      "Account created! Please log in.";
+    updateAccountView();
   });
 
   loginForm.addEventListener("submit", (e) => {
@@ -75,7 +250,7 @@ if (signupForm) {
       return;
     }
     localStorage.setItem("charcoalia_current_user", JSON.stringify(match));
-    window.location.href = "index.html";
+    updateAccountView();
   });
 
   document.getElementById("logout-btn").addEventListener("click", () => {
@@ -94,44 +269,7 @@ if (signupForm) {
 const galleryGrid = document.getElementById("gallery-grid");
 
 if (galleryGrid) {
-  const drawings = [
-    {
-      id: 1,
-      title: "Quiet Gaze",
-      medium: "Charcoal",
-      size: "11x14 in",
-      price: "₱3,500",
-      desc: "Expressive vine and compressed charcoal portrait study.",
-      img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500&q=80",
-    },
-    {
-      id: 2,
-      title: "Morning Mist",
-      medium: "Graphite",
-      size: "8x10 in",
-      price: "₱1,800",
-      desc: "Fine 2H–6B graphite tonal study on cotton paper.",
-      img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=80",
-    },
-    {
-      id: 3,
-      title: "Shadow & Smoke",
-      medium: "Charcoal",
-      size: "16x20 in",
-      price: "₱5,200",
-      desc: "High-contrast dramatic charcoal figure drawing.",
-      img: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=500&q=80",
-    },
-    {
-      id: 4,
-      title: "Stillness",
-      medium: "Graphite",
-      size: "9x12 in",
-      price: "₱2,400",
-      desc: "Delicate realistic graphite portrait with soft blending.",
-      img: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=500&q=80",
-    },
-  ];
+  const drawings = getDrawings();
 
   function renderGallery(filter = "All") {
     const filtered =

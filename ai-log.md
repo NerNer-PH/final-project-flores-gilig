@@ -44,3 +44,32 @@
 - **What we built:** Built `commission.html` with live Philippine Peso (`₱`) price calculation (`8x10`, `11x14`, `16x20`, and `5–36 in` custom dimensions), medium add-ons (`Graphite`, `Charcoal`, `Mixed`), logged-in user auto-fill, reference photo type validation/preview (`.jpg`, `.png`, `.webp`), and `localStorage` submission (`charcoalia_commissions`).
 - **Updates & fixes:** Updated premade gallery prices in `script.js` from `$` to `₱` for currency consistency, restored `account.html` with matching `.auth-tab` classes after an accidental overwrite, and updated the authentication flow so sign-up switches to the Log In tab and successful login redirects to `index.html`.
 - **Verification:** Tested all 10 Acceptance Criteria across desktop and `375px` mobile screens—all checks passed.
+
+## Entry 7 — CSS Cleanup & Unified Sticky Footer
+- **Date:** December 10, 2026
+- **Developer:** Reigner John Flores
+- **What we did:**
+  - Reviewed partner updates to `index.html` and `styles.css`.
+  - Removed duplicate `.hero h1` and `.grid-layout .card` rules in `styles.css`.
+  - Updated `body` (`display: flex; flex-direction: column; min-height: 100vh`) and `.container` (`flex: 1; width: 100%`) so the footer stays pinned to the bottom on short pages.
+  - Added `<footer class="site-footer">` to `gallery.html`, `commission.html`, `about.html`, and `account.html`.
+- **Verification:** Tested all 5 pages on desktop and `375px` mobile width; confirmed the footer aligns cleanly at the bottom with no layout shifts.
+
+## Entry 9 — Artist Studio Dashboard
+- **Date:** December 10, 2026
+- **Developer:** Reigner John Flores
+- **What we did:**
+  - Moved starter artworks into `DEFAULT_DRAWINGS` and `getDrawings()` in `script.js` backed by `localStorage` (`charcoalia_drawings`).
+  - Added `#artist-dashboard` to `account.html`, visible only when logged in as `hello@charcoalia.art`.
+  - Implemented Add and Delete controls for premade gallery drawings and Accept/Decline status updates for incoming commission requests.
+- **Verification:** Tested adding/deleting drawings (confirming `gallery.html` updates), accepting/declining commission requests, and checked responsiveness at `375px`.
+
+## Entry 12 — Account Activity Layout Polish
+- **Date:** December 10, 2026
+- **Developer:** Reigner John Flores
+- **What we did:**
+  - Wrapped `#customer-activity` in a `.card` container in `account.html` and added `margin-bottom` spacing and inner card contrast in `styles.css`.
+- **Verification:** Checked visual alignment and card contrast on desktop and `375px` mobile viewports.
+
+
+

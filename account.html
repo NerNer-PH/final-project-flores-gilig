@@ -74,6 +74,46 @@
           Log Out
         </button>
       </section>
+
+      <section id="customer-activity" class="about-section" hidden>
+        <h2>My Orders &amp; Commissions</h2>
+        <h3>Purchased Drawings</h3>
+        <div id="customer-orders-list" class="grid-layout"></div>
+        <h3 class="about-section">Commission Requests</h3>
+        <div id="customer-commissions-list" class="grid-layout"></div>
+      </section>
+
+      <section id="artist-dashboard" class="about-section" hidden>
+        <h2>Artist Studio Dashboard</h2>
+        <form id="add-drawing-form" class="card" novalidate>
+          <h3>Add Premade Drawing</h3>
+          <label for="art-title">Title</label>
+          <input type="text" id="art-title" required />
+          <label for="art-medium">Medium</label>
+          <select id="art-medium">
+            <option value="Charcoal">Charcoal</option>
+            <option value="Graphite">Graphite</option>
+          </select>
+          <label for="art-size">Size (e.g., 11x14 in)</label>
+          <input type="text" id="art-size" required />
+          <label for="art-price">Price (e.g., ₱3,000)</label>
+          <input type="text" id="art-price" required />
+          <label for="art-img">Image Path or URL</label>
+          <input
+            type="text"
+            id="art-img"
+            placeholder="images/sample.jpg"
+            required
+          />
+          <label for="art-desc">Description</label>
+          <input type="text" id="art-desc" required />
+          <p id="art-error" class="error-msg" role="alert"></p>
+          <button type="submit" class="btn btn-full">Add to Gallery</button>
+        </form>
+        <div id="artist-drawings-list" class="grid-layout about-section"></div>
+        <h3 class="about-section">Commission Requests</h3>
+        <div id="artist-commissions-list"></div>
+      </section>
     </main>
     <footer class="site-footer">
       <p>
