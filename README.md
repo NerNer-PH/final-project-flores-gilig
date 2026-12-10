@@ -26,4 +26,4 @@ Customers create an account, browse and filter premade charcoal and graphite dra
 - Vynn Ruffus Gilig – Developer
 
 ## Live Link
-To be added once deployed to GitHub Pages.
+https://nerner-ph.github.io/final-project-flores-gilig/
